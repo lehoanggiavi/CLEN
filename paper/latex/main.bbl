@@ -1,0 +1,247 @@
+\begin{thebibliography}{10}
+
+\bibitem{sajjad2023comprehensive}
+Muhammad Sajjad, Fath U~Min Ullah, Mohib Ullah, Georgia Christodoulou,
+  Faouzi~Alaya Cheikh, Mohammad Hijji, Khan Muhammad, and Joel~JPC Rodrigues.
+\newblock A comprehensive survey on deep facial expression recognition:
+  challenges, applications, and future guidelines.
+\newblock {\em Alexandria Engineering Journal}, 68:817--840, 2023.
+
+\bibitem{kopalidis2024advances}
+Thomas Kopalidis, Vassilios Solachidis, Nicholas Vretos, and Petros Daras.
+\newblock Advances in facial expression recognition: a survey of methods,
+  benchmarks, models, and datasets.
+\newblock {\em Information}, 15(3):135, 2024.
+
+\bibitem{chouhayebi2024human}
+Hajar Chouhayebi, Mohamed~Adnane Mahraz, Jamal Riffi, Hamid Tairi, and Nawal
+  Alioua.
+\newblock Human emotion recognition based on spatio-temporal facial features
+  using hog-hof and vgg-lstm.
+\newblock {\em Computers}, 13(4):101, 2024.
+
+\bibitem{minaee2021deep}
+Shervin Minaee, Mehdi Minaei, and Amirali Abdolrashidi.
+\newblock Deep-emotion: Facial expression recognition using attentional
+  convolutional network.
+\newblock {\em Sensors}, 21(9):3046, 2021.
+
+\bibitem{georgescu2019local}
+Mariana-Iuliana Georgescu, Radu~Tudor Ionescu, and Marius Popescu.
+\newblock Local learning with deep and handcrafted features for facial
+  expression recognition.
+\newblock {\em IEEE Access}, 7:64827--64836, 2019.
+
+\bibitem{arriaga2017real}
+Octavio Arriaga, Matias Valdenegro-Toro, and Paul Pl{\"o}ger.
+\newblock Real-time convolutional neural networks for emotion and gender
+  classification.
+\newblock {\em arXiv preprint arXiv:1710.07557}, 2017.
+
+\bibitem{singh2022efficientnet}
+Rajesh Singh, Himanshu Sharma, Naval~Kishore Mehta, Anil Vohra, and Sanjay
+  Singh.
+\newblock Efficientnet for human fer using transfer learning.
+\newblock {\em ICTACT Journal on Soft Computing}, 13(1):2792--2797, 2022.
+
+\bibitem{yang2024litefer}
+Xincheng Yang, Zhenping Lan, Nan Wang, Jiansong Li, Yuheng Wang, and Yuwei
+  Meng.
+\newblock Litefer: An approach based on mobilevit expression recognition.
+\newblock {\em Sensors}, 24(18):5868, 2024.
+
+\bibitem{tutuianu2024benchmarking}
+Gianmarco~Ipinze Tutuianu, Yang Liu, Ari Alam{\"a}ki, and Janne Kauttonen.
+\newblock Benchmarking deep facial expression recognition: An extensive
+  protocol with balanced dataset in the wild.
+\newblock {\em Engineering Applications of Artificial Intelligence},
+  136:108983, 2024.
+
+\bibitem{deshmukh2016survey}
+Shubhada Deshmukh, Manasi Patwardhan, and Anjali Mahajan.
+\newblock Survey on real-time facial expression recognition techniques.
+\newblock {\em IET Biometrics}, 5(3):155--163, 2016.
+
+\bibitem{ultralytics_trang_nodate}
+Ultralytics.
+\newblock Trang chủ.
+
+\bibitem{ultralytics_ultralytics_nodate}
+Ultralytics.
+\newblock Ultralytics {YOLO11}.
+
+\bibitem{ultralytics_yolo12_nodate}
+Ultralytics.
+\newblock {YOLO12}: {Object} {Detection} tập trung vào {Attention}.
+
+\bibitem{ogawa2025comparative}
+H~Ogawa, A~Sang-ngenchai, and M~Nakazawa.
+\newblock Comparative study of recognition for student attention analysis:
+  Yolo-based face detection in classroom environments.
+\newblock In {\em International Symposium on Grids \& Clouds (ISGC2025)}, page
+  019, 2025.
+
+\bibitem{noor2025harnessing}
+Ayman Noor, Hanan Almukhalfi, Arthur Souza, and Talal~H Noor.
+\newblock Harnessing yolov11 for enhanced detection of typical autism spectrum
+  disorder behaviors through body movements.
+\newblock {\em Diagnostics}, 15(14):1786, 2025.
+
+\bibitem{vi_lehoanggiaviclen_2025}
+Le~Hoang~Gia Vi.
+\newblock lehoanggiavi/{CLEN}, December 2025.
+\newblock original-date: 2025-12-29T16:17:43Z.
+
+\bibitem{goodfellow2013challenges}
+Ian~J Goodfellow, Dumitru Erhan, Pierre~Luc Carrier, Aaron Courville, Mehdi
+  Mirza, Ben Hamner, Will Cukierski, Yichuan Tang, David Thaler, Dong-Hyun Lee,
+  et~al.
+\newblock Challenges in representation learning: A report on three machine
+  learning contests.
+\newblock In {\em International Conference on Neural Information Processing},
+  pages 117--124. Springer, 2013.
+
+\bibitem{li2017reliable}
+Shan Li, Weihong Deng, and JunPing Du.
+\newblock Reliable crowdsourcing and deep locality-preserving learning for
+  expression recognition in the wild.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 2852--2861, 2017.
+
+\bibitem{mollahosseini2017affectnet}
+Ali Mollahosseini, Behzad Hasani, and Mohammad~H Mahoor.
+\newblock Affectnet: A database for facial expression, valence, and arousal
+  computing in the wild.
+\newblock {\em IEEE Transactions on Affective Computing}, 10(1):18--31, 2017.
+
+\bibitem{mehta2022mobilevit}
+Sachin Mehta and Mohammad Rastegari.
+\newblock Mobilevit: Light-weight, general-purpose, and mobile-friendly vision
+  transformer.
+\newblock In {\em International Conference on Learning Representations}, 2022.
+
+\bibitem{wang2023facial}
+Jinfeng Wang and Zicong Zhang.
+\newblock Facial expression recognition in online course using light-weight
+  vision transformer via knowledge distillation.
+\newblock In {\em Pacific Rim International Conference on Artificial
+  Intelligence}, pages 247--253. Springer, 2023.
+
+\bibitem{alam2022transfer}
+Islam~Nur Alam, Iman~H Kartowisastro, and Pandu Wicaksono.
+\newblock Transfer learning technique with efficientnet for facial expression
+  recognition system.
+\newblock {\em Revue d'Intelligence Artificielle}, 36(4):543--552, 2022.
+
+\bibitem{ulandari2024real}
+Alisyia~Kornelia Ulandari, Fitri Bimantoro, and I~Gede Pasek~Suta Wijaya.
+\newblock Real time student emotion detection using yolov5.
+\newblock {\em Edumatic: Jurnal Pendidikan Informatika}, 8(1):222--231, 2024.
+
+\bibitem{chan2024face}
+Aifian Adi~Sufian Chan, MFL Abdullah, Saizalmursidi~Md Mustam, Farhana~Ahmad
+  Poad, and Ariffuddin Joret.
+\newblock Face detection with yolov7: A comparative study of yolo-based face
+  detection models.
+\newblock In {\em 2024 International Conference on Green Energy, Computing and
+  Sustainable Technology (GECOST)}, pages 105--109. IEEE, 2024.
+
+\bibitem{jayachitra2025next}
+J~Jayachitra, R~Ragul, and C~Rahgul Krishna.
+\newblock Next-generation public safety system for real-time crowd and weapon
+  detection using yolov11 with automated alerts.
+\newblock In {\em 2025 3rd International Conference on Advancement in
+  Computation \& Computer Technologies (InCACCT)}, pages 767--772. IEEE, 2025.
+
+\bibitem{Ekman1992AnAF}
+Paul Ekman.
+\newblock An argument for basic emotions.
+\newblock {\em Cognition \& Emotion}, 6(3--4):169--200, 1992.
+
+\bibitem{al2020amended}
+Aiman Al-Sabaawi, Hassan~M Ibrahim, Zinah~Mohsin Arkah, Muthana Al-Amidie, and
+  Laith Alzubaidi.
+\newblock Amended convolutional neural network with global average pooling for
+  image classification.
+\newblock In {\em International Conference on Intelligent Systems Design and
+  Applications}, pages 171--180. Springer, 2020.
+
+\bibitem{shan2018reliable}
+Shan Li and Weihong Deng.
+\newblock Reliable crowdsourcing and deep locality-preserving learning for
+  unconstrained facial expression recognition.
+\newblock {\em IEEE Transactions on Image Processing}, 28(1):356--370, 2018.
+
+\bibitem{yen2022discussions}
+Chih-Ta Yen and Kang-Hua Li.
+\newblock Discussions of different deep transfer learning models for emotion
+  recognitions.
+\newblock {\em IEEE Access}, 10:102860--102875, 2022.
+
+\bibitem{li2018patch}
+Yong Li, Jiabei Zeng, Shiguang Shan, and Xilin Chen.
+\newblock Patch-gated cnn for occlusion-aware facial expression recognition.
+\newblock In {\em 2018 24th International Conference on Pattern Recognition
+  (ICPR)}, pages 2209--2214. IEEE, 2018.
+
+\bibitem{ngo2019facial}
+Tan~Quan Ngo and Seokhoon Yoon.
+\newblock Facial expression recognition on static images.
+\newblock In {\em International Conference on Future Data and Security
+  Engineering}, pages 640--647. Springer, 2019.
+
+\bibitem{amin2017touchy}
+Dhruv Amin, Patrick Chase, and Kirin Sinha.
+\newblock Touchy feely: An emotion recognition challenge.
+\newblock {\em Palo Alto: Stanford}, 2017.
+\newblock Stanford CS231n project report.
+
+\bibitem{ma2021facial}
+Yexuan Ma and Chaobing Huang.
+\newblock Facial expression recognition based on deep learning and attention
+  mechanism.
+\newblock In {\em Proceedings of the 3rd International Conference on Advanced
+  Information Science and System}, pages 1--6, 2021.
+
+\bibitem{gursesli2024facial}
+Mustafa~Can Gursesli, Sara Lombardi, Mirko Duradoni, Leonardo Bocchi, Andrea
+  Guazzini, and Antonio Lanata.
+\newblock Facial emotion recognition (fer) through custom lightweight cnn
+  model: performance evaluation in public datasets.
+\newblock {\em IEEE Access}, 12:45543--45559, 2024.
+
+\bibitem{mozaffari2023facial}
+Leila Mozaffari, Marte~Marie Brekke, Brintha Gajaruban, Dianike Purba, and
+  Jianhua Zhang.
+\newblock Facial expression recognition using deep neural network.
+\newblock In {\em 2023 3rd International Conference on Applied Artificial
+  Intelligence (ICAPAI)}, pages 1--9. IEEE, 2023.
+
+\bibitem{xie2021resnet}
+Shen Xie, Ming Li, Shengying Liu, and Xiaoyu Tang.
+\newblock Resnet with attention mechanism and deformable convolution for facial
+  expression recognition.
+\newblock In {\em 2021 4th International Conference on Information
+  Communication and Signal Processing (ICICSP)}, pages 389--393. IEEE, 2021.
+
+\bibitem{raksarikorn2018facial}
+Thitiphong Raksarikorn and Thanapat Kangkachit.
+\newblock Facial expression classification using deep extreme inception
+  networks.
+\newblock In {\em 2018 15th International Joint Conference on Computer Science
+  and Software Engineering (JCSSE)}, pages 1--5. IEEE, 2018.
+
+\bibitem{qutub2023deep}
+Ahmed Adnan~Hameed Qutub and Y{\i}lmaz Atay.
+\newblock Deep learning approaches for classification of emotion recognition
+  based on facial expressions.
+\newblock {\em Nexo Revista Cient{\'\i}fica}, 36(05):1--18, 2023.
+
+\bibitem{gomez2023facial}
+Jos{\'e}~L G{\'o}mez-Sirvent, Francisco L{\'o}pez de~la Rosa, Mar{\'\i}a~T
+  L{\'o}pez, and Antonio Fern{\'a}ndez-Caballero.
+\newblock Facial expression recognition in the wild for low-resolution images
+  using voting residual network.
+\newblock {\em Electronics}, 12(18):3837, 2023.
+
+\end{thebibliography}

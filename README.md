@@ -1,61 +1,35 @@
-# clen
+# CLEN Project - Custom Lightweight Emotion Net
 
-<a target="_blank" href="https://cookiecutter-data-science.drivendata.org/">
-    <img src="https://img.shields.io/badge/CCDS-Project%20template-328F97?logo=cookiecutter" />
-</a>
+Mạng nơ-ron lai nhẹ cho nhận dạng cảm xúc khuôn mặt thời gian thực.
 
-A short description of the project.
+## Canonical paper workflow
 
-## Project Organization
+Read first: [paper/WORKING_CONTEXT.md](paper/WORKING_CONTEXT.md)
 
-```
-├── LICENSE            <- Open-source license if one is chosen
-├── Makefile           <- Makefile with convenience commands like `make data` or `make train`
-├── README.md          <- The top-level README for developers using this project.
-├── data
-│   ├── external       <- Data from third party sources.
-│   ├── interim        <- Intermediate data that has been transformed.
-│   ├── processed      <- The final, canonical data sets for modeling.
-│   └── raw            <- The original, immutable data dump.
-│
-├── docs               <- A default mkdocs project; see www.mkdocs.org for details
-│
-├── models             <- Trained and serialized models, model predictions, or model summaries
-│
-├── notebooks          <- Jupyter notebooks. Naming convention is a number (for ordering),
-│                         the creator's initials, and a short `-` delimited description, e.g.
-│                         `1.0-jqp-initial-data-exploration`.
-│
-├── pyproject.toml     <- Project configuration file with package metadata for 
-│                         clen and configuration for tools like black
-│
-├── references         <- Data dictionaries, manuals, and all other explanatory materials.
-│
-├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
-│   └── figures        <- Generated graphics and figures to be used in reporting
-│
-├── requirements.txt   <- The requirements file for reproducing the analysis environment, e.g.
-│                         generated with `pip freeze > requirements.txt`
-│
-├── setup.cfg          <- Configuration file for flake8
-│
-└── clen   <- Source code for use in this project.
-    │
-    ├── __init__.py             <- Makes clen a Python module
-    │
-    ├── config.py               <- Store useful variables and configuration
-    │
-    ├── dataset.py              <- Scripts to download or generate data
-    │
-    ├── features.py             <- Code to create features for modeling
-    │
-    ├── modeling                
-    │   ├── __init__.py 
-    │   ├── predict.py          <- Code to run model inference with trained models          
-    │   └── train.py            <- Code to train models
-    │
-    └── plots.py                <- Code to create visualizations
-```
+## Current paper state
 
---------
+- Paper draft and LaTeX are complete through Section 9.
+- `paper/latex/main.tex` uses BibTeX for original citations `[1]`--`[39]` via `paper/latex/reference.bib`.
+- Dataset citations `[40]`--`[43]` are still manual placeholders until their BibTeX entries are added.
+- Current PDF output: `paper/latex/main.pdf`.
 
+## Top-level layout
+
+- `paper/` — workflow paper, draft, LaTeX, figures, tables, archive
+- `src/` — source code và notebook thực nghiệm
+- `data/` — dữ liệu
+- `models/` — trained models
+- `reports/` — báo cáo và metrics
+- `docs/` — documentation site
+
+## Current known results
+
+- Internal dataset: 22,504 ảnh
+- Precision / Recall / F1-score / Accuracy: 94.68 / 94.73 / 94.68 / 94.70
+- FER-2013 / RAF-DB / AffectNet accuracy: 0.67 / 0.81 / 0.70
+- Optimized realtime profile: 29.99 FPS, 19.74 ms inference time, 44.73 ms system latency
+
+## Notes
+
+- Viết nội dung paper mới trong `paper/CLEN_VISOC_DRAFT.md` trước, sau khi duyệt mới đồng bộ sang `paper/latex/main.tex`.
+- Nếu có mâu thuẫn giữa file này và `paper/WORKING_CONTEXT.md`, ưu tiên `paper/WORKING_CONTEXT.md`.

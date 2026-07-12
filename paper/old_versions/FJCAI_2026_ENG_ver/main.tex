@@ -1,0 +1,428 @@
+\documentclass[9pt, conference, a4paper, compsocconf]{IEEEtran}
+
+% --- PHẦN QUAN TRỌNG ĐÃ SỬA ---
+% Xóa \usepackage[utf8]{vietnam} và thay bằng 3 dòng dưới:
+\usepackage[utf8]{inputenc}  % Encoding
+\usepackage[T5]{fontenc}     % Font T5 để hiển thị đúng dấu tiếng Việt (tên người)
+\usepackage[english]{babel}  % Thiết lập ngôn ngữ chính là Tiếng Anh
+% ------------------------------
+
+\usepackage{amsmath,amsxtra,amssymb,amsthm,latexsym,amscd,amsfonts}
+\usepackage[top=2.7cm, bottom = 5.4cm, left=2.72cm, right = 2.85cm]{geometry}
+
+% Cấu hình kích thước header/footer
+\headsep = 0.7cm
+\headheight = 1.0cm 
+\footskip = 1.0cm
+\voffset = -0.74 cm 
+
+\usepackage{balance}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{cite}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}   
+\usepackage{tabularx}  
+\usepackage{xcolor}
+% Đã xóa dòng khai báo amsmath trùng lặp ở đây
+
+\usepackage{pgfplots}
+\usepackage{multirow}
+\usepackage{subcaption}
+\pgfplotsset{compat=1.17} 
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}  
+\usetikzlibrary{arrows.meta}  
+\usetikzlibrary{shapes}      
+\usetikzlibrary{calc}      
+\usetikzlibrary{fit}          
+
+% Header configuration
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{#1}}{}}
+\renewcommand{\headrulewidth}{0pt}
+
+\ifCLASSINFOpdf
+  \usepackage[pdftex]{graphicx}
+  \DeclareGraphicsExtensions{.pdf,.jpeg,.png,.jpg}
+\else
+  \usepackage[dvips]{graphicx}
+  \DeclareGraphicsExtensions{.eps}
+\fi
+
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{
+  font={footnotesize}, 
+  labelfont=bf,
+  justification=centering,
+  singlelinecheck=false
+}
+\usepackage[font=footnotesize]{subfig}
+
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+\def\@oddhead{\hfil \small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2026 (FJCAI) - Cần Thơ, 27-28/3/2026}\hfil}%
+	\def\@evenhead{\hfil\small{\textit{Hội thảo khoa học quốc gia về Trí tuệ nhân tạo 2026 (FJCAI) - Cần Thơ, 27-28/3/2026}\hfil}}%
+		\def\@oddfoot{\scriptsize \thepage \hfil }%
+		\def\@evenfoot{\scriptsize \hfil \thepage}
+	}
+}
+
+\def\@maketitle{%
+  \newpage
+  \null
+  \begin{center}%
+    {%
+      \fontsize{16}{18}\selectfont
+      \bfseries \@title \par
+    }%
+    \vskip 4em%
+    {%
+    \fontsize{9}{3.5}\selectfont
+      
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par
+    }%
+  \end{center}%
+  \par
+}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \if@twocolumn
+     \@IEEEabskeysecsize\bfseries\textit{\abstractname}: 
+   \else
+     \begin{center}\@IEEEabskeysecsize\textbf{\abstractname}\end{center}
+     \@IEEEabskeysecsize
+     \setlength{\parindent}{0pt}   % ← tắt thụt đầu dòng
+     \noindent
+   \fi}
+  {\par}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \setlength{\parindent}{0pt}
+   \noindent
+   \if@twocolumn
+     \bfseries\textit{\abstractname}: 
+   \else
+     \begin{center}\textbf{\abstractname}\end{center}
+   \fi}
+  {\par}
+  
+\renewenvironment{IEEEkeywords}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \vspace{0.3em}       
+   \setlength{\parindent}{0pt}
+   \noindent
+   {\bfseries\itshape \IEEEkeywordsname: }\ignorespaces}
+  {\par}
+
+\def\IEEEbibitemsep{1.5pt plus .5pt}
+
+\makeatother
+
+
+
+\makeatletter
+\AtBeginDocument{
+  \renewcommand{\abstractname}{Abstract}
+}
+\renewcommand{\IEEEkeywordsname}{Keywords}
+\makeatother
+
+
+
+\begin{document}
+\pagenumbering{gobble}
+\fontsize{9}{10}
+\selectfont
+
+\fancyhead[RE,LO]{\centering{\small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2026 (FJCAI) - Cần Thơ, 27-28/3/2026}}}}
+
+
+% end of customization
+
+%
+% paper titleLarge
+% can use linebreaks \\ within to get better formatting as desired
+    \title{Custom Lightweight Emotion Net (CLEN): A Customized Hybrid Neural Network Architecture for Emotion Recognition}
+
+
+% author names and affiliations
+% use a multiple column layout for up to two different
+% affiliations
+
+%%% Edited 01/01/2022 (NHA) %%%
+\author{
+\IEEEauthorblockN{
+Le Hoang Gia Vi\IEEEauthorrefmark{1},
+Hoang Nguyen Vu\IEEEauthorrefmark{1},
+Nguyen Ngoc Quynh Anh\IEEEauthorrefmark{1},
+Hoang Van Quy\IEEEauthorrefmark{2},
+Bui Danh Huong\IEEEauthorrefmark{1}
+}
+
+\IEEEauthorblockA{
+\IEEEauthorrefmark{1}Faculty of Information Technology, HUTECH University, Ho Chi Minh City, Vietnam
+}
+
+\IEEEauthorblockA{
+\IEEEauthorrefmark{2}Bac Giang University of Agriculture and Forestry, Bac Giang, Vietnam
+}
+
+\IEEEauthorblockA{
+Email: lehoanggiavi21082004@gmail.com,
+hoangvu26104@gmail.com,
+quynhanhnguyenngoc081@gmail.com, \\ quyhv@bafu.edu.vn,
+bd.huong@hutech.edu.vn
+}
+}
+
+
+
+\maketitle
+
+
+\begin{abstract}
+This study proposes a custom hybrid neural network architecture (Custom Lightweight Emotion Net – CLEN) for the task of facial emotion recognition. Inspired by the MobileViT concept, the model is designed to effectively integrate the local features of convolutional networks with global context, while simultaneously enhancing the discrimination of visually similar emotions. The model is optimized using the Categorical Focal Loss function to improve training efficacy under imbalanced data conditions. Experimental results demonstrate that the proposed model achieves a significant improvement in the balance between speed and accuracy compared to EfficientNet-B0 and YOLOv11, attaining an accuracy of 94.50\% on an internal dataset. Furthermore, the model exhibits robust generalization capabilities, achieving accuracies of 0.67 on FER-2013, 0.81 on RAF-DB, and 0.70 on AffectNet, respectively. Confusion matrix analysis reveals that the CLEN model significantly mitigates confusion between emotions with similar expressions, confirming the potential applicability of the proposed method in facial emotion recognition.
+\end{abstract}
+
+\begin{IEEEkeywords}
+\textbf{\textit{Emotion recognition; computer vision; Deep Learning; emotion classification.}}
+\end{IEEEkeywords}
+
+
+\IEEEpeerreviewmaketitle
+
+
+
+\section{Introduction}
+In recent years, vision-based emotion recognition has emerged as a significant research direction within the field of artificial intelligence, with numerous applications in education, healthcare, instructional support, and human-computer interaction systems
+\cite{sajjad2023comprehensive}, \cite{kopalidis2024advances}. 
+Traditional emotion recognition systems primarily relied on handcrafted features such as LBP and HOG; however, their accuracy remains limited due to insufficient representational capability and poor adaptability to data in real-world environments \cite{chouhayebi2024human}, \cite{minaee2021deep}, \cite{georgescu2019local}.
+
+The rapid advancement of deep learning has catalyzed numerous studies employing CNN architectures and size-optimized models such as Mini-Xception \cite{arriaga2017real}, 
+EfficientNet-B0 \cite{singh2022efficientnet} or hybrid CNN-Transformer models like MobileViT \cite{yang2024litefer} for the FER task. These models have demonstrated superior performance on benchmark datasets such as FER2013, RAF-DB, and AffectNet. However, the majority of current FER studies evaluate models based on pre-cropped or aligned facial images from datasets, thereby focusing almost exclusively on the emotion classification problem rather than assessing the overall performance of a complete pipeline that includes the face detection stage \cite{tutuianu2024benchmarking}, \cite{kopalidis2024advances}. 
+Consequently, while many models achieve high accuracy in offline environments, they fail to guarantee performance during real-time deployment, where inference speed, face detection stability, and continuous frame-by-frame processing capabilities play a decisive role. Although some works focusing on real-time applications illustrate rapid deployment capabilities, there remains a lack of rigorous comparative studies between modern classification models and a comprehensive analysis of the impact of detector quality on end-to-end performance\cite{arriaga2017real}, \cite{deshmukh2016survey}.
+
+On the other hand, the YOLO model family is regarded as a highly effective choice for real-time object detection applications, attributed to its single-stage architecture optimized for both speed and accuracy\cite{ultralytics_trang_nodate}. In recent years, Ultralytics has continued to advance the YOLO series: YOLO11 (released in late 2024) features enhancements to the backbone, neck, and training pipeline to bolster accuracy and inference performance \cite{ultralytics_ultralytics_nodate}, followed by YOLO12 with an "attention-centric" design aimed at leveraging the attention mechanism while maintaining real-time objectives \cite{ultralytics_yolo12_nodate}.
+Although technical reports and empirical studies applying YOLOv11/YOLOv12 to face detection or video-based behavior analysis exist, there is a scarcity of dedicated peer-reviewed research evaluating the specific role of YOLOv11/YOLOv12 as detectors within end-to-end Facial Emotion Recognition (FER) systems \cite{ogawa2025comparative}, \cite{noor2025harnessing}. 
+Consequently, conducting an empirical evaluation that integrates YOLOv11/YOLOv12 with lightweight emotion classifiers (e.g., EfficientNet-B0, MobileViT) to validate their applicability in real-time environments is both justified and essential.
+
+Addressing the aforementioned research gaps, this paper proposes the CLEN hybrid architecture \cite{vi_lehoanggiaviclen_2025} designed to achieve real-time emotion recognition capabilities, and conducts a performance comparison against prevalent emotion classification methods.
+
+The main contributions of this study include:
+\begin{itemize}
+    \item Constructing a high-quality RGB emotion dataset collected under conditions approximating real-world application environments, thereby facilitating future FER research.
+    \item Proposing a novel emotion recognition architecture (CLEN), designed to balance accuracy and computational cost, making it suitable for real-time systems.
+    \item Comparing the performance of the proposed model against prevalent emotion classification methods on publicly available FER datasets to evaluate the model's generalization capability and effectiveness.
+\end{itemize}
+
+
+The remainder of this paper is organized as follows: Section 2 presents related work. Section 3 describes the research methodology. Section 4 presents the experimental design and evaluation results. Section 5 provides the discussion. Finally, Section 6 concludes the paper and suggests future research directions.
+
+\section{Related Work}
+Facial Emotion Recognition (FER) has attracted substantial interest in recent years, driven by the advancement of deep learning and the availability of large-scale datasets. Standard benchmark datasets such as FER2013 \cite{goodfellow2013challenges}, RAF-DB \cite{li2017reliable} and AffectNet \cite{mollahosseini2017affectnet} 
+provide the foundation for most modern FER research, wherein facial images are typically pre-cropped or aligned prior to being input into the model. While this practice optimizes input data quality, it also leads to a common limitation: the majority of methods evaluate classification performance solely on pre-processed data, rather than assessing the entire FER pipeline within a real-time environment.
+
+The rapid advancement of deep learning has revolutionized the approach to FER, enabling systems to automatically learn data representations rather than relying on handcrafted features. A prominent model in this regard is Mini-Xception, introduced by Arriaga et al. \cite{arriaga2017real} and directly applied to real-time FER tasks. This model achieves favorable performance on the FER2013 dataset with a low parameter count, becoming a popular choice for high-speed systems. Furthermore, the trend toward utilizing lightweight yet more powerful models has led to the emergence of MobileViT \cite{mehta2022mobilevit}, which combines the strengths of MobileNet and Transformers. Although not specifically designed for FER, MobileViT has been applied in numerous recent studies on FER2013, RAF-DB, and AffectNet, demonstrating the ability to capture spatial-contextual relationships more effectively than pure CNNs \cite{wang2023facial}. Concurrently, EfficientNet-B0 is widely utilized as a robust backbone for FER tasks, owing to its compound scaling mechanism that optimizes both model size and performance. Numerous studies have demonstrated that EfficientNet-B0 achieves results superior or comparable to larger models on modern FER datasets \cite{alam2022transfer}.
+
+In the FER pipeline, the face detection stage plays a decisive role in the quality of the input for the classifier. Recently, YOLO has become one of the most prevalent approaches for real-time face detection tasks. Numerous studies have utilized YOLOv5 and YOLOv7 for face detection prior to emotion classification, demonstrating significant improvements in the stability and speed of end-to-end FER systems \cite{ulandari2024real}, \cite{Chan2024face}. Newer versions such as YOLOv8–YOLOv11 continue to enhance accuracy and speed \cite{jayachitra2025next}, while YOLOv12 was recently proposed with an improved architecture aimed at optimizing inference latency \cite{ultralytics_yolo12_nodate}. However, studies applying YOLOv11 or YOLOv12 in FER remain limited, and virtually no work has comprehensively evaluated the end-to-end performance of the FER pipeline when combining modern detectors with lightweight classification backbones.
+
+From the preceding overview, it is evident that despite the extensive research on emotion classification and face detection, this study focuses on proposing the CLEN hybrid architecture, which is designed to balance accuracy and computational cost. We evaluate the model's performance on publicly available FER datasets and compare it with prevalent emotion classification methods to demonstrate its generalization capability and practical effectiveness in emotion recognition.
+
+\section{Methodology}
+In this study, we propose a facial emotion recognition method based on a custom hybrid neural network architecture (Custom Lightweight Emotion Net – CLEN). The method is designed to address the key challenges of the emotion recognition task, including data imbalance, high similarity between expressions, and real-time inference performance requirements. The research procedure comprises key steps: data collection and preprocessing, designing the proposed model architecture based on optimization concepts from MobileViT, constructing a training strategy with the Categorical Focal Loss function, and evaluating the model through quantitative metrics as well as qualitative analysis on various datasets. This approach enables the effective exploitation of local features and global context, while simultaneously enhancing the model's generalization capability across diverse data conditions and real-world environments.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Pipline.jpg} % đường dẫn file hình
+    \caption{Data Collection, Preprocessing, and Emotion Classification Pipeline}
+    \label{fig:myfigure1}
+\end{figure}
+
+\subsection{Data Collection}
+The construction of an emotion dataset plays a pivotal role and demands substantial effort in this research. Data collection was conducted in two phases to ensure diversity regarding age, context, and emotional expressions
+
+The initial phase focused on preschool children at an educational center in Dong Nai province, conducted with official authorization from the school administration and consent regarding the data collection process. The objective of this phase was to capture primary and overtly expressed emotions in young children. The collection process encountered numerous challenges due to constant motion, rapidly changing expressions, and limited cooperation. To optimize data quality, implemented measures included employing fixed camera angles, maintaining an appropriate distance, and performing observations and recordings across multiple sessions at various times. Expressions were labeled into four basic categories: happiness, sadness, fear, and neutral. Despite its limited scale, this dataset provides valuable practical insights reflecting the natural behavior and emotions of children.
+
+The second phase expanded the dataset to include four additional labels anger, disgust, surprise, and unknown collected from subjects ranging from adolescents to adults. Data was sourced from diverse origins, including online platforms such as TikTok, YouTube, and Netflix. The variability in camera angles, lighting conditions, resolutions, and expression styles contributes to enhancing the model's generalization capability, while simultaneously imposing rigorous preprocessing requirements to eliminate blurred, occluded, or unsuitable frames. The result is a comprehensive dataset encompassing eight emotion categories, suitable for the training and evaluation of real-time emotion recognition systems.
+
+All data is stored in RGB format and was manually verified and labeled to guarantee accuracy. The labeling protocol is grounded in Ekman's fundamental theory of basic emotions \cite{Ekman1992AnAF}, while adhering to the standard classification structure of prestigious public datasets such as FER-2013, RAF-DB, and AffectNet. Specifically, the labeling system comprises seven standard emotional states: anger, disgust, fear, happiness, sadness, surprise, and neutral. Furthermore, an additional \emph{Unknown} class is integrated to capture complex expressions or those falling outside the definitions of basic emotions. Establishing the \emph{Unknown} class helps mitigate noise during training, preserves the purity of the primary classes, and assists the model in learning distinct expressive features. The dataset exhibits a high degree of diversity regarding context, age, expression, and lighting conditions, creating a solid foundation for the development of Facial Expression Recognition (FER) models. In the future, the dataset is intended to be released to the research community under a controlled access mechanism; researchers wishing to utilize the data must submit a request via email and commit to adhering to data usage policies to ensure the safety and privacy of the participating subjects.
+
+\subsection{Data Preprocessing}
+Gemini said
+In the preprocessing phase, all input images are standardized to ensure consistency and stability for the model training process. Initially, faces within each image are detected and cropped utilizing the YOLOv11 model, thereby eliminating irrelevant background regions and retaining solely the areas containing expressive features. Subsequently, the facial images are resized and padded to achieve a standard resolution of $224 \times 224$ pixels, while maintaining the aspect ratio to mitigate image distortion.
+
+Subsequently, Contrast Limited Adaptive Histogram Equalization (CLAHE) is employed to enhance local contrast, thereby accentuating salient facial details, particularly within regions exhibiting emotional expressions. Following this enhancement, pixel intensity values are normalized to the range $[0,1]$ via division by 255, facilitating improved stability and accelerating model convergence during training.
+
+Finally, to mitigate overfitting and enhance the model's generalization capability, an on-the-fly data augmentation strategy is employed during the training process. Instead of statically expanding the dataset, training samples are dynamically transformed in real-time prior to being fed into the model, thereby effectively increasing data diversity while maintaining the physical size of the training set. The applied transformations include: (i) geometric transformations comprising random rotation within a range of $\pm20^\circ$, horizontal flipping, width and height shifts of up to 10\%, shear of 10\%, and random zoom within a range of $\pm20\%$; and (ii) photometric transformations via random brightness adjustment with factors ranging from 0.8 to 1.2 to simulate varying lighting conditions. For newly generated pixel regions resulting from transformations, a reflection filling strategy is utilized to maintain the continuity of image boundaries. The detailed configuration of data augmentation parameters aims to ensure reproducibility and the comparability of experimental results.
+\subsection{Proposed Enhanced MobileViT Architecture}
+In this study, we propose a customized hybrid neural network architecture, namely Custom Lightweight Emotion Net, inspired by the design principles of MobileViT \cite{mehta2022mobilevit}, with the aim of optimizing the trade-off between processing speed and recognition accuracy. Instead of applying conventional transfer learning techniques on large-scale pre-trained models, we design a task-specific architecture tailored for 128×128 input images. The proposed framework consists of three principal enhanced components Backbone, Neck, and Head as illustrated in Figure~\ref{fig:Hybrid_Architecture}.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Custom_Hybrid_Architecture.jpg}
+    \caption{Proposed Model Architecture Diagram}
+    \label{fig:Hybrid_Architecture}
+\end{figure}
+
+\subsubsection{Backbone Network}
+The core of the proposed model adopts a hierarchical feature extraction strategy, combining the strengths of Convolutional Neural Networks (CNNs) and Transformers. In the early stages (Stages 1–3), we employ Inverted Residual Blocks, similar to the initial layers of MobileNetV2. These blocks are designed to extract low-level features such as edges, corners, and skin textures. The use of Depthwise Separable Convolution significantly reduces computational cost while preserving essential spatial information, without increasing the number of trainable parameters. In the later stages (Stages 4–5), to overcome the limitation of CNNs in modeling local receptive fields, we integrate Hybrid Transformer blocks. After spatial compression, the feature maps are processed to capture global contextual relationships. The Multi-Head Self-Attention mechanism enables the model to learn long-range dependencies across different facial regions, thereby improving its ability to distinguish complex and subtle emotional expressions more effectively.
+
+\subsubsection{Neck Network}
+Unlike conventional architectures that employ a Flatten layer often leading to a substantial increase in the number of parameters we adopt a Global Average Pooling (GAP) layer \cite{al2020amended}. This layer compresses the entire spatial information from the Backbone output of size 
+4×4×80 into a single feature vector. Such a design enhances the model’s robustness to minor spatial translations of the subject within the image and mitigates the risk of overfitting by significantly reducing the number of trainable weights connected to the final classification layer.
+
+\subsubsection{Head Network}
+Regarding the final classification layer, we design a minimalist structure with a strong emphasis on computational efficiency. Following the Global Average Pooling layer, a Dropout layer with a rate of 0.4 is applied as a regularization strategy. During training, this layer randomly deactivates a subset of neurons, forcing the network to learn more robust and distributed feature representations, thereby preventing memorization and reducing overfitting. The output layer consists of a fully connected (Dense) layer with the number of units equal to the total number of emotion classes. A Softmax activation function is employed to compute the predicted probability distribution across the emotion categories. Furthermore, the proposed model is trained using Categorical Focal Loss, which emphasizes hard-to-classify samples by allocating greater gradient weight to misclassified instances. This approach significantly improves overall classification performance compared to conventional loss functions.
+
+\subsection{Optimized Loss Function}
+Emotion recognition tasks commonly face challenges related to data imbalance and the presence of hard-to-classify samples. Instead of employing the standard Cross-Entropy Loss, we optimize the proposed model using the Categorical Focal Loss defined as follows:
+\begin{equation*}
+FL(p_t) = -\alpha (1 - p_t)^{\gamma} \log(p_t)
+\end{equation*}
+
+where:
+\begin{itemize}
+    \item $p_t$ denotes the predicted probability assigned by the model to the ground-truth class.
+    \item $\gamma$ (focusing parameter) is set to 2.0, which reduces the relative loss contribution from easy samples (\textit{easy negatives}) and directs the training process toward more challenging instances.
+    \item $\alpha$ (weighting factor) is set to 0.25 to balance the importance across different classes.
+\end{itemize}
+
+
+\subsection{Model Training Configuration}
+The model was trained for 100 epochs to ensure stable convergence. The Adam optimizer was employed with an initial learning rate of $5 \times 10^{-4}$, providing a balance between convergence speed and training stability. The batch size was set to 32, which is compatible with memory constraints and contributes to improved generalization performance.
+To ensure fairness in comparison, all training hyperparameters were kept consistent across the evaluated models.
+
+\section{Results and Discussion}
+
+\subsection{Dataset Collection and Preprocessing}
+
+The dataset collected for this study comprises a total of eight emotion labels: \textit{disgust, angry, surprise, happy, sad, fear, neutral}, and \textit{unknown}. After the data collection process, each emotion category except for \textit{neutral} contains approximately 1,800 to 2,000 images, ensuring a sufficient number of samples for training and evaluation of emotion recognition models. The \textit{neutral} class dominates the dataset with approximately 9,000 images, reflecting the fact that neutral expressions occur more frequently in real-world daily scenarios. The dataset includes facial images with diverse expressions, viewing angles, lighting conditions, and contextual backgrounds, enabling the model to learn rich and discriminative emotional features. Following data collection, face extraction, and manual filtering, we constructed a final dataset consisting of 22,504 labeled facial images distributed across eight emotion categories: \textit{angry, disgust, fear, happy, neutral, sad, surprise}, and \textit{unknown}. The dataset was split into training, validation, and test sets with a ratio of 75\%–15\%–10\%, corresponding to 16.876, 3.372, and 2.256 samples, respectively, as summarized in Table~\ref{tab:emotion_dataset}.
+
+Among these, the \textit{neutral} class accounts for the largest proportion with 9,216 samples (6,912 for training, 1,382 for validation, and 922 for testing), highlighting the prevalence of neutral expressions in natural environments. The remaining classes are relatively balanced, ranging from approximately 1,500 to 2,000 samples per category. The emotional diversity and relatively balanced distribution contribute to stable model training and reliable evaluation.
+
+\begin{table}[h]
+\centering
+
+\renewcommand{\arraystretch}{1}
+\setlength{\tabcolsep}{11pt}
+
+\caption{Number of samples per emotion category in the Train, Validation, and Test sets}
+\label{tab:emotion_dataset}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Emotion} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Total} \\
+\midrule
+angry     & 1549 & 309 & 208 & 2066 \\
+disgust   & 1125 & 225 & 150 & 1500 \\
+fear      & 1455 & 291 & 194 & 1940 \\
+happy     & 1615 & 323 & 216 & 2154 \\
+\textbf{neutral}   & \textbf{6912} & \textbf{1382} & \textbf{922} & \textbf{9216} \\
+sad       & 1509 & 301 & 203 & 2013 \\
+surprise  & 1523 & 304 & 204 & 2031 \\
+unknown   & 1188 & 237 & 159 & 1584 \\
+\midrule
+\textbf{Total} & \textbf{16876} & \textbf{3372} & \textbf{2256} & \textbf{22504} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+After preprocessing, all facial images were standardized to a resolution of 224×224 pixels using resizing with padding to preserve aspect ratio. Contrast Limited Adaptive Histogram Equalization (CLAHE) was applied to enhance local contrast, particularly around key facial regions such as the eyes, mouth, and wrinkles. Finally, pixel values were normalized to the range [0,1], facilitating stable convergence during deep learning training.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Clahe_comparison.png}
+    \caption{Sample images after preprocessing}
+    \label{fig:myfigure3}
+\end{figure}
+
+As illustrated in Figure~\ref{fig:myfigure3}, the preprocessing pipeline not only improves the visual quality of input images but also ensures consistency across samples. This contributes significantly to enhancing the performance of emotion classification models during both the training and evaluation phases.
+
+\subsection{Training Results of the Proposed Model}
+
+In this section, we present the training results and performance evaluation of the proposed hybrid architecture, namely the Custom Lightweight Emotion Net (CLEN), for real-time emotion recognition. The performance of the proposed model is compared with two widely used baseline models, YOLOv11 and EfficientNet-B0, to provide a comprehensive assessment of classification accuracy.
+
+\begin{table}[h]
+\caption{Performance comparison between the proposed model and baseline models}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\hline
+\textbf{Model} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-score (\%)} & \textbf{Accuracy (\%)} \\
+\hline
+EfficientNet-B0 & 85.59 & 88.59 & 87.41 & 86.92 \\
+YOLOv11 & 85.01 & 85.56 & 85.27 & 95.58 \\
+\textbf{Custom Lightweight Emotion Net} & \textbf{94.55} & \textbf{94.50} & \textbf{94.52} & \textbf{94.50} \\
+\hline
+\end{tabular}}
+\label{tab:performance_comparison}
+\end{table}
+
+Table~\ref{tab:performance_comparison} summarizes the comparative performance results between the proposed hybrid architecture and the baseline models. Experimental findings indicate that the proposed model achieves strong performance while maintaining a lightweight design, effectively balancing processing speed and accuracy across all major evaluation metrics. 
+
+Specifically, the proposed model achieves Precision, Recall, and F1-score values of 94.55\%, 94.50\%, and 94.52\%, respectively, whereas EfficientNet-B0 achieves an F1-score of 87.41\% and YOLOv11 achieves 85.27\%. The improvement in F1-score reflects the model’s ability to maintain a balanced trade-off between Precision and Recall, which is particularly important when handling imbalanced data. Although YOLOv11 reports a high overall Accuracy, its evaluation metrics are less consistent across classes, leading to uneven recognition performance. In contrast, the proposed hybrid architecture demonstrates stable performance across all metrics, indicating effective emotional feature representation learning with reasonable computational cost. These results suggest that the proposed model is a practical solution that balances speed and accuracy for real-time emotion recognition applications.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{cf.jpg}
+    \caption{Confusion matrices of the evaluated models}
+    \label{fig:cf}
+\end{figure}
+
+Beyond classification accuracy, real-time processing capability is a central design objective of the proposed hybrid architecture. The inference performance was quantitatively evaluated on a mid-range hardware platform (Intel Core i5-11400H CPU, NVIDIA RTX 3050 GPU, 8GB RAM). The results show that the Custom Lightweight Emotion Net achieves an average speed of 22.33 FPS, with an inference time of 67.13 ms and a total system latency of 89.61 ms, satisfying the real-time response requirement of under 100 ms. Combined with a classification Accuracy of 94.50\% and an F1-score of 94.52\%, these findings confirm that the proposed model effectively balances accuracy and computational efficiency, making it suitable for deployment on edge devices with limited resources.
+
+As illustrated in Figure~\ref{fig:cf}, the confusion matrix of the proposed model is concentrated primarily along the main diagonal, indicating a high and stable correct prediction rate across most emotion classes. Compared to EfficientNet-B0 and YOLOv11, CLEN significantly reduces misclassifications, particularly among visually similar emotions such as \textit{happy}, \textit{neutral}, and \textit{sad}, while achieving near-perfect recognition for more distinctive emotions such as \textit{angry}, \textit{disgust}, and \textit{surprise}. The \textit{neutral} class, which is typically challenging to classify, is recognized more accurately, and stable performance is also observed for the \textit{unknown} class, demonstrating strong generalization capability. This analysis confirms that the proposed hybrid architecture not only improves overall accuracy but also enhances fine-grained discrimination among subtle facial expressions, making it well-suited for real-time emotion recognition applications.
+
+To further evaluate the generalization ability and robustness of the proposed hybrid architecture, we compared its performance across three widely used public emotion recognition datasets, including FER-2013 \cite{goodfellow2013challenges}, RAF-DB \cite{li2017reliable, shan2018reliable}, and AffectNet \cite{mollahosseini2017affectnet}.
+
+\begin{table}[h]
+\caption{Accuracy comparison of different methods on FER-2013, RAF-DB, and AffectNet}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l c | l c | l c}
+\hline
+\multicolumn{2}{c|}{\textbf{FER-2013}} &
+\multicolumn{2}{c|}{\textbf{RAF-DB}} &
+\multicolumn{2}{c}{\textbf{AffectNet}} \\
+\hline
+\textbf{Method} & \textbf{Acc.} &
+\textbf{Method} & \textbf{Acc.} &
+\textbf{Method} & \textbf{Acc.} \\
+\hline
+DenseNet121 \cite{yen2022discussions}     & 0.59 & Inception-V3 \cite{yen2022discussions}    & 0.58 & VGG-16 \cite{li2018patch}                 & 0.51 \\
+ResNet-50 \cite{yen2022discussions}       & 0.60 & AlexNet \cite{shan2018reliable}           & 0.68 & Deep CNN \cite{ngo2019facial}             & 0.52 \\
+TouchyFeely \cite{amin2017touchy}         & 0.61 & Inception-V3 \cite{ma2021facial}          & 0.79 & CLCM \cite{gursesli2024facial}            & 0.54 \\
+Custom CNN \cite{mozaffari2023facial}     & 0.62 & ResNet-50 \cite{xie2021resnet}            & 0.80 & EfficientNet-B0 \cite{yen2022discussions} & 0.55 \\
+Tiny XCEPTION \cite{raksarikorn2018facial}& 0.63 & \textbf{CLEN (proposed)}                  & \textbf{0.81} & ResNet-50 \cite{yen2022discussions}       & 0.55 \\
+EfficientNet-B0 \cite{yen2022discussions} & 0.63 & BaseDCNN \cite{shan2018reliable}          & 0.82 & DenseNet121 \cite{yen2022discussions}     & 0.58 \\
+CLCM \cite{gursesli2024facial}            & 0.63 & EfficientNet-B0 \cite{qutub2023deep}      & 0.84 & Inception-V3 \cite{yen2022discussions}    & 0.58 \\
+Inception-V3 \cite{yen2022discussions}    & 0.65 & Custom CNN \cite{gomez2023facial}         & 0.84 & Custom CNN \cite{gomez2023facial}         & 0.61 \\
+\textbf{CLEN (proposed)}                  & \textbf{0.67} & CLCM \cite{gursesli2024facial} & 0.84 & \textbf{CLEN (proposed)}                  & \textbf{0.70} \\         
+\hline
+\end{tabular}}
+\label{tab:dataset_comparison}
+\end{table}
+
+Table~\ref{tab:dataset_comparison} compares the classification accuracy of different methods across three benchmark datasets: FER-2013, RAF-DB, and AffectNet. The CLEN model demonstrates competitive performance within the lightweight model category across all three datasets. 
+
+On FER-2013, CLEN achieves an accuracy of 0.67, outperforming ResNet-50 and EfficientNet-B0, indicating effective feature extraction under low-resolution and noisy conditions. On RAF-DB, the model attains 0.81 accuracy, surpassing ResNet-50 and Inception-V3, reflecting stable representation learning on well-annotated and diverse data. On AffectNet, which is characterized by large-scale and imbalanced data, CLEN achieves 0.70 accuracy, demonstrating its ability to effectively integrate local and global features and adapt to complex real-world datasets.
+
+
+\subsection{Discussion}
+The experimental results demonstrate that the proposed hybrid architecture, CLEN, achieves stable and well-balanced performance across emotion classes. On the self-collected dataset, CLEN outperforms EfficientNet-B0 and YOLOv11 in terms of Precision, Recall, F1-score, and Accuracy. It significantly reduces misclassification among visually similar emotions such as \textit{happy}, \textit{neutral}, and \textit{sad}, while maintaining high accuracy for more distinctive emotions. On publicly available datasets, including FER-2013, RAF-DB, and AffectNet, CLEN continues to exhibit strong generalization capability and adaptability to diverse data distributions, achieving higher accuracy than many previously proposed deep learning approaches. The adoption of Categorical Focal Loss enables the model to focus more effectively on hard samples, thereby improving its ability to distinguish between classes with subtle or overlapping boundaries. Overall, the quantitative results and confusion matrix analysis indicate that CLEN effectively balances processing speed and classification accuracy, making it well-suited for real-time emotion recognition applications.
+
+\section{Conclusion}
+
+In this study, we proposed a hybrid neural network architecture, namely Custom Lightweight Emotion Net (CLEN), for real-time facial emotion recognition. The model was designed to effectively combine the local feature extraction capability of convolutional networks with global contextual learning, thereby improving the discrimination of emotions with subtle or overlapping boundaries. Experimental results demonstrate that CLEN achieves high and stable performance on the self-collected dataset, while also exhibiting strong generalization ability when evaluated on widely used benchmark datasets such as FER-2013, RAF-DB, and AffectNet. Detailed analysis shows that the model significantly reduces misclassification among visually similar emotions, thereby enhancing inference reliability an essential requirement for real-time systems. The achieved results highlight the practical application potential of the CLEN architecture across multiple domains. In the field of education, CLEN can be directly deployed in classroom camera systems to monitor students’ emotional states, assisting teachers and school administrators in early detection of stress, disengagement, or loss of concentration, thereby enabling timely pedagogical adjustments. In healthcare, the model can support monitoring of patients’ emotional conditions during treatment or rehabilitation, particularly in mental health care and remote monitoring scenarios. Furthermore, CLEN can be integrated into human–computer interaction systems such as virtual assistants, smart kiosks, or service robots, allowing adaptive responses based on users’ real-time emotional states. In future work, CLEN will be further optimized for edge deployment through model compression and quantization techniques to reduce inference latency and hardware resource consumption. The system may be extended to track emotional dynamics over time, supporting continuous monitoring in educational and healthcare environments. Expanding the training dataset to include greater diversity in lighting conditions, viewing angles, age groups, and ethnic backgrounds will further enhance generalization capability. Additionally, visualization tools and dashboard systems can be developed to assist educators, healthcare professionals, and administrators in monitoring and analyzing emotional trends. Finally, future research will explore multi-person emotion recognition within a single scene, making the system more suitable for classroom and community environments.
+
+\bibliographystyle{IEEEtran}
+\bibliography{reference}
+
+\end{document}

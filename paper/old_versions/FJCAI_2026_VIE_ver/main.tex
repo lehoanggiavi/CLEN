@@ -1,0 +1,491 @@
+\documentclass[9pt, conference, a4paper, compsocconf]{IEEEtran}
+\usepackage{amsmath,amsxtra,amssymb,amsthm,latexsym,amscd,amsfonts}
+\usepackage[utf8]{vietnam}
+\usepackage[top=2.7cm, bottom = 5.4cm, left=2.72cm, right = 2.85cm]{geometry}
+\headsep = 0.7cm
+\headheight = 1.0cm 
+\footskip = 1.0cm
+\voffset = -0.74 cm 
+%%%%
+\usepackage{balance}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{cite}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}   
+\usepackage{tabularx}  
+\usepackage{xcolor}
+\usepackage{amsmath,amsxtra,amssymb,amsthm,latexsym,amscd,amsfonts}
+\usepackage{pgfplots}
+\usepackage{multirow}
+\usepackage{subcaption}
+\pgfplotsset{compat=1.17} 
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}  
+\usetikzlibrary{arrows.meta}  
+\usetikzlibrary{shapes}      
+\usetikzlibrary{calc}      
+\usetikzlibrary{fit}          
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+%\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{#1}}{}}
+\renewcommand{\headrulewidth}{0pt}
+\ifCLASSINFOpdf
+\usepackage[pdftex]{graphicx}
+  \DeclareGraphicsExtensions{.pdf,.jpeg,.png,.jpg}
+\else
+\usepackage[dvips]{graphicx}
+  \DeclareGraphicsExtensions{.eps}
+\fi
+\usepackage{array}
+
+\usepackage{caption}
+\captionsetup{
+  font={footnotesize}, 
+  labelfont=bf,
+  justification=centering,
+  singlelinecheck=false
+}
+\usepackage[font=footnotesize]{subfig}
+
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+\def\@oddhead{\hfil \small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2026 (FJCAI) - Cần Thơ, 27-28/3/2026}\hfil}%
+	\def\@evenhead{\hfil\small{\textit{Hội thảo khoa học quốc gia về Trí tuệ nhân tạo 2026 (FJCAI) - Cần Thơ, 27-28/3/2026}\hfil}}%
+		\def\@oddfoot{\scriptsize \thepage \hfil }%
+		\def\@evenfoot{\scriptsize \hfil \thepage}
+	}
+}
+
+\def\@maketitle{%
+  \newpage
+  \null
+  \begin{center}%
+    {%
+      \fontsize{16}{18}\selectfont
+      \bfseries \@title \par
+    }%
+    \vskip 4em%
+    {%
+    \fontsize{9}{3.5}\selectfont
+      
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par
+    }%
+  \end{center}%
+  \par
+}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \if@twocolumn
+     \@IEEEabskeysecsize\bfseries\textit{\abstractname}: 
+   \else
+     \begin{center}\@IEEEabskeysecsize\textbf{\abstractname}\end{center}
+     \@IEEEabskeysecsize
+     \setlength{\parindent}{0pt}   % ← tắt thụt đầu dòng
+     \noindent
+   \fi}
+  {\par}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \setlength{\parindent}{0pt}
+   \noindent
+   \if@twocolumn
+     \bfseries\textit{\abstractname}: 
+   \else
+     \begin{center}\textbf{\abstractname}\end{center}
+   \fi}
+  {\par}
+  
+\renewenvironment{IEEEkeywords}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \vspace{0.3em}       
+   \setlength{\parindent}{0pt}
+   \noindent
+   {\bfseries\itshape \IEEEkeywordsname: }\ignorespaces}
+  {\par}
+
+\def\IEEEbibitemsep{1.5pt plus .5pt}
+
+\makeatother
+
+
+
+\makeatletter
+\AtBeginDocument{
+  \renewcommand{\abstractname}{Tóm tắt}
+}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\makeatother
+
+
+
+\begin{document}
+\pagenumbering{gobble}
+\fontsize{9}{10}
+\selectfont
+
+\fancyhead[RE,LO]{\centering{\small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2026 (FJCAI) - Cần Thơ, 27-28/3/2026}}}}
+
+
+% end of customization
+
+%
+% paper titleLarge
+% can use linebreaks \\ within to get better formatting as desired
+\title{Custom Lightweight Emotion Net – CLEN một kiến trúc mạng nơ-ron lai tùy chỉnh cho nhận dạng cảm xúc}
+
+
+% author names and affiliations
+% use a multiple column layout for up to two different
+% affiliations
+
+%%% Edited 01/01/2022 (NHA) %%%
+\author{
+\IEEEauthorblockN{
+Lê Hoàng Gia Vĩ\IEEEauthorrefmark{1},
+Hoàng Nguyên Vũ\IEEEauthorrefmark{1},
+Nguyễn Ngọc Quỳnh Anh\IEEEauthorrefmark{1},
+Hoàng Văn Quý\IEEEauthorrefmark{2},
+Bùi Danh Hường\IEEEauthorrefmark{1}
+}
+
+\IEEEauthorblockA{
+\IEEEauthorrefmark{1}Khoa Công nghệ Thông tin, Trường Đại học Công nghệ TP.HCM
+}
+
+\IEEEauthorblockA{
+\IEEEauthorrefmark{2}Trường Đại học Nông Lâm Bắc Giang
+}
+
+\IEEEauthorblockA{
+Email: lehoanggiavi21082004@gmail.com,
+hoangvu26104@gmail.com,
+quynhanhnguyenngoc081@gmail.com, \\ quyhv@bafu.edu.vn,
+bd.huong@hutech.edu.vn
+}
+}
+
+
+
+\maketitle
+
+
+\begin{abstract}
+Nghiên cứu này đề xuất một kiến trúc mạng nơ-ron lai tùy chỉnh (Custom Lightweight Emotion Net – CLEN) cho bài toán nhận diện cảm xúc khuôn mặt. 
+Mô hình được thiết kế dựa trên ý tưởng của MobileViT, nhằm kết hợp hiệu quả đặc trưng cục bộ của mạng tích chập và ngữ cảnh toàn cục, đồng 
+thời cải thiện khả năng phân biệt các cảm xúc có biểu hiện tương đồng. Mô hình được tối ưu hóa bằng hàm mất mát Categorical Focal Loss để 
+nâng cao hiệu quả huấn luyện trong điều kiện dữ liệu mất cân bằng. Kết quả thực nghiệm cho thấy mô hình đề xuất đạt hiệu suất cải thiện đáng 
+kể khả năng cân bằng giữa tốc độ và độ chính xác so với EfficientNet-B0 và YOLOv11, với độ chính xác đạt 94.50\% trên bộ dữ liệu nội bộ. Đồng thời, mô hình thể 
+hiện khả năng tổng quát hóa tốt khi đạt độ chính xác lần lượt là 0.67 trên FER-2013, 0.81 trên RAF-DB và 0.70 trên AffectNet. Phân tích ma 
+trận nhầm lẫn cho thấy mô hình CLEN giảm đáng kể hiện tượng nhầm lẫn giữa các cảm xúc có biểu hiện tương đồng, khẳng định tiềm năng ứng dụng 
+của phương pháp đề xuất trong nhận diện cảm xúc khuôn mặt.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+\textbf{\textit{Nhận dạng cảm xúc; thị giác máy tính; Deep Learning; phân loại cảm xúc.}}
+\end{IEEEkeywords}
+
+
+\IEEEpeerreviewmaketitle
+
+
+
+\section{Giới thiệu}
+Trong những năm gần đây, nhận dạng cảm xúc dựa trên thị giác máy tính đã trở 
+thành một trong những hướng nghiên cứu quan trọng trong lĩnh vực trí tuệ nhân tạo, 
+với nhiều ứng dụng trong giáo dục, chăm sóc sức khỏe, hỗ trợ giảng dạy, và hệ thống 
+tương tác người máy \cite{sajjad2023comprehensive}, \cite{kopalidis2024advances}. 
+Các hệ thống nhận dạng cảm xúc truyền thống chủ yếu dựa 
+trên các đặc trưng thủ công (handcrafted features) như LBP, HOG, ... nhưng độ 
+chính xác còn hạn chế do khả năng biểu diễn kém và khó thích ứng với dữ liệu trong môi 
+trường thực \cite{chouhayebi2024human}, \cite{minaee2021deep}, \cite{georgescu2019local}.
+
+Với sự phát triển mạnh mẽ của học sâu đã thúc đẩy nhiều nghiên cứu sử 
+dụng các kiến trúc CNN và các mô hình tối ưu kích thước như Mini-Xception \cite{arriaga2017real}, 
+EfficientNet-B0 \cite{singh2022efficientnet} hoặc các mô hình lai CNN - Transformer như MobileViT 
+\cite{yang2024litefer} cho nhiệm vụ FER. Các mô hình này đã chứng minh hiệu năng tốt trên các bộ 
+dữ liệu chuẩn như FER2013, RAF-DB và AffectNet. Tuy vậy, phần lớn các nghiên cứu FER hiện nay đánh 
+giá mô hình dựa trên ảnh khuôn mặt đã được cắt sẵn hoặc căn chỉnh từ bộ dữ liệu, qua đó tập trung 
+gần như toàn bộ vào bài toán phân loại cảm xúc thay vì đánh giá hiệu năng tổng thể của một pipeline 
+hoàn chỉnh bao gồm cả bước phát hiện khuôn mặt \cite{tutuianu2024benchmarking}, \cite{kopalidis2024advances}. 
+Điều này dẫn đến việc nhiều mô hình đạt độ chính xác cao trong môi trường offline nhưng không đảm bảo được 
+hiệu năng khi triển khai thời gian thực, nơi mà tốc độ suy luận, độ ổn định phát hiện khuôn mặt và khả năng 
+xử lý liên tục theo khung hình đóng vai trò quyết định. Một số công trình chú trọng realtime minh họa khả năng 
+triển khai nhanh, nhưng vẫn còn thiếu những nghiên cứu so sánh chặt chẽ giữa các mô hình phân loại hiện đại 
+và phân tích đầy đủ tác động của chất lượng detector lên hiệu năng end-to-end\cite{arriaga2017real}, \cite{deshmukh2016survey}.
+
+Mặt khác, dòng mô hình YOLO được xem là một trong những lựa chọn hiệu quả cho các ứng dụng phát hiện đối tượng thời gian thực 
+nhờ kiến trúc một bước (single-shot) tối ưu cho tốc độ và độ chính xác \cite{ultralytics_trang_nodate}. Trong những năm gần 
+đây Ultralytics tiếp tục phát triển chuỗi phiên bản YOLO: YOLO11 (ra mắt cuối 2024) với các cải tiến về backbone, neck và 
+pipeline huấn luyện nhằm tăng độ chính xác và hiệu năng suy luận \cite{ultralytics_ultralytics_nodate}, và sau đó là YOLO12 
+với thiết kế “attention-centric” nhằm khai thác lợi thế của cơ chế attention trong khi vẫn giữ mục tiêu realtime \cite{ultralytics_yolo12_nodate}.
+Mặc dù có nhiều báo cáo kỹ thuật và một số bài thực nghiệm ứng dụng YOLOv11/YOLOv12 cho các nhiệm vụ phát hiện khuôn mặt hoặc 
+phân tích hành vi trong video, số lượng nghiên cứu peer-review chuyên biệt đánh giá vai trò của YOLOv11/YOLOv12 làm detector 
+cho hệ thống nhận dạng cảm xúc khuôn mặt (FER) end-to-end vẫn còn hạn chế \cite{ogawa2025comparative}, \cite{noor2025harnessing}. 
+Do vậy, việc thực hiện một đánh giá thực nghiệm kết hợp YOLOv11/YOLOv12 với các bộ phân loại cảm xúc nhẹ (EfficientNet-B0, MobileViT, v.v.) 
+để kiểm chứng khả năng áp dụng trong môi trường thời gian thực là hợp lý và cần thiết.
+
+Từ những khoảng trống nghiên cứu đã nêu, bài báo này đề xuất mô hình kiến trúc lai CLEN \cite{vi_lehoanggiaviclen_2025} nhằm đạt khả năng nhận diện cảm xúc trong thời gian 
+thực và tiến hành so sánh hiệu năng của mô hình với các phương pháp phân loại cảm xúc phổ biến.
+
+Những đóng góp chính của nghiên cứu bao gồm:
+\begin{itemize}
+    \item Xây dựng một bộ dữ liệu cảm xúc RGB chất lượng cao, thu thập trong điều kiện gần với môi trường ứng dụng thực tế, hỗ trợ cho các nghiên cứu FER sau này.
+    \item Đề xuất một mô hình nhận diện cảm xúc mới (CLEN), được thiết kế nhằm cân bằng giữa độ chính xác và chi phí tính toán, phù hợp cho các hệ thống hoạt động thời gian thực.
+    \item So sánh hiệu suất của mô hình đề xuất với các phương pháp phân loại cảm xúc phổ biến trên các bộ dữ liệu FER công bố rộng rãi, nhằm đánh giá khả năng tổng quát hóa và hiệu quả của mô hình.
+\end{itemize}
+
+
+Phần còn lại của bài báo được tổ chức như sau: Mục 2 trình bày các nghiên cứu liên quan. Mục 3 mô tả phương pháp nghiên cứu. Mục 4 trình 
+bày thiết kế thực nghiệm và kết quả đánh giá. Mục 5 thảo luận. Cuối cùng, Mục 6 đưa ra kết luận và hướng phát triển.
+
+\section{Các nghiên cứu liên quan}
+Nhận dạng cảm xúc qua khuôn mặt (FER) đã thu hút sự quan tâm mạnh mẽ trong những năm gần đây nhờ sự phát triển của học sâu và các bộ dữ liệu quy 
+mô lớn. Các bộ dữ liệu chuẩn như FER2013 \cite{goodfellow2013challenges}, RAF-DB \cite{li2017reliable} và AffectNet \cite{mollahosseini2017affectnet} 
+tạo nền tảng cho hầu hết các nghiên cứu FER hiện đại, trong đó ảnh khuôn mặt thường được cắt sẵn hoặc căn chỉnh trước khi đưa vào mô hình. Điều này giúp 
+tối ưu chất lượng dữ liệu đầu vào nhưng cũng dẫn đến hạn chế phổ biến: phần lớn các phương pháp chỉ đánh giá hiệu năng phân loại trên dữ liệu đã tiền xử lý, 
+thay vì đánh giá toàn bộ pipeline FER trong môi trường thời gian thực.
+
+Sự phát triển mạnh mẽ của học sâu đã thay đổi hoàn toàn hướng tiếp cận trong FER, cho phép hệ thống tự động học biểu diễn từ dữ liệu thay vì phụ thuộc 
+vào các đặc trưng thiết kế thủ công. Một trong những mô hình tiêu biểu là Mini-Xception, được giới thiệu trong nghiên cứu của Arriaga et al. \cite{arriaga2017real} và 
+ứng dụng trực tiếp vào bài toán FER thời gian thực. Mô hình này đạt hiệu suất tốt trên tập FER2013 với số lượng tham số nhỏ, trở thành lựa chọn phổ 
+biến trong các hệ thống cần tốc độ cao. Bên cạnh đó, xu hướng sử dụng các mô hình nhẹ nhưng mạnh hơn đã dẫn đến sự xuất hiện của MobileViT \cite{mehta2022mobilevit}, kết hợp 
+ưu điểm của MobileNet và Transformer. Mặc dù không được thiết kế riêng cho FER, MobileViT đã được áp dụng trong nhiều nghiên cứu gần đây trên FER2013, 
+RAF-DB và AffectNet, cho thấy khả năng khai thác quan hệ không gian – ngữ cảnh hiệu quả hơn so với CNN thuần túy \cite{wang2023facial}. Cùng với đó, EfficientNet-B0 cũng 
+được sử dụng rộng rãi như một backbone mạnh cho bài toán FER nhờ cơ chế compound scaling giúp tối ưu kích thước mô hình và hiệu năng. Nhiều công trình 
+đã chứng minh EfficientNet-B0 đạt kết quả vượt trội hoặc tương đương với các mô hình lớn hơn trên các bộ dữ liệu FER hiện đại \cite{alam2022transfer}.
+
+Trong pipeline FER, bước phát hiện khuôn mặt đóng vai trò quyết định đến chất lượng đầu vào cho bộ phân loại. Gần đây, YOLO đã trở thành một trong những 
+hướng tiếp cận phổ biến nhất cho nhiệm vụ phát hiện khuôn mặt thời gian thực. Nhiều nghiên cứu đã triển khai YOLOv5 và YOLOv7 để phát hiện khuôn mặt trước 
+khi phân loại cảm xúc, cho thấy cải thiện đáng kể về độ ổn định và tốc độ của hệ thống FER end-to-end \cite{ulandari2024real}, \cite{Chan2024face}. Các phiên bản mới hơn như YOLOv8–YOLOv11 
+tiếp tục nâng cấp độ chính xác và tốc độ \cite{jayachitra2025next}, trong khi YOLOv12 được đề xuất gần đây với kiến trúc cải tiến nhằm tối ưu inference latency \cite{ultralytics_yolo12_nodate}. Tuy nhiên, 
+các nghiên cứu ứng dụng YOLOv11 hoặc YOLOv12 trong FER vẫn còn rất hạn chế, và gần như chưa có công trình nào đánh giá toàn diện hiệu suất end-to-end của 
+pipeline FER khi kết hợp detector đời mới với các backbone phân loại nhẹ.
+
+Từ tổng quan trên có thể thấy rằng mặc dù đã có nhiều nghiên cứu về phân loại cảm xúc và phát hiện khuôn mặt, tuy nhiên nghiên cứu này tập trung vào việc đề xuất mô hình kiến trúc lai CLEN, được thiết kế để cân bằng giữa độ chính xác và chi phí tính toán. Chúng tôi tiến hành đánh giá hiệu năng của mô hình trên các bộ dữ liệu FER công bố rộng rãi, so sánh với các phương pháp phân loại cảm xúc phổ biến, nhằm chứng minh khả năng tổng quát hóa và hiệu quả thực tiễn của mô hình trong nhận diện cảm xúc.
+
+\section{Phương pháp nghiên cứu}
+Trong nghiên cứu này, chúng tôi đề xuất một phương pháp nhận diện cảm xúc khuôn mặt dựa trên kiến trúc mạng nơ-ron lai tùy chỉnh (Custom Lightweight Emotion Net – CLEN). Phương pháp được thiết kế nhằm giải quyết các thách thức chính của bài toán nhận diện cảm xúc, bao gồm sự mất cân bằng dữ liệu, sự tương đồng cao giữa các biểu cảm và yêu cầu về hiệu suất suy luận trong thời gian thực. Quy trình nghiên cứu bao gồm các bước chính: thu thập và tiền xử lý dữ liệu, thiết kế kiến trúc mô hình đề xuất dựa trên ý tưởng tối ưu hóa từ MobileViT, xây dựng chiến lược huấn luyện với hàm mất mát Categorical Focal Loss, và đánh giá mô hình thông qua các chỉ số định lượng cũng như phân tích định tính trên nhiều bộ dữ liệu khác nhau. Cách tiếp cận này cho phép khai thác hiệu quả các đặc trưng cục bộ và ngữ cảnh toàn cục, đồng thời nâng cao khả năng tổng quát hóa của mô hình trong các điều kiện dữ liệu và môi trường thực tế đa dạng.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Pipline.jpg} % đường dẫn file hình
+    \caption{Quy trình thu thập dữ liệu, tiền xử lý và phân loại cảm xúc}
+    \label{fig:myfigure1}
+\end{figure}
+
+\subsection{Thu thập dữ liệu}
+Việc xây dựng bộ dữ liệu cảm xúc đóng vai trò then chốt và đòi hỏi nỗ lực đáng kể trong nghiên cứu. Dữ liệu được thu thập theo hai giai đoạn nhằm đảm bảo sự đa dạng về độ tuổi, bối cảnh và biểu hiện cảm xúc.
+
+Giai đoạn đầu tập trung vào trẻ mầm non tại một trung tâm giáo dục ở tỉnh Đồng Nai, với sự cho phép chính thức từ phía nhà trường và sự đồng thuận trong quá trình thu thập dữ liệu. Mục tiêu của giai đoạn này là ghi nhận các cảm xúc nguyên thủy và dễ biểu lộ ở trẻ nhỏ. Quá trình thu thập gặp nhiều khó khăn do chuyển động liên tục, biểu cảm thay đổi nhanh và mức độ hợp tác hạn chế. Để tối ưu chất lượng dữ liệu, các biện pháp được áp dụng bao gồm sử dụng góc quay cố định, duy trì khoảng cách hợp lý và quan sát, ghi nhận trong nhiều buổi học tại các thời điểm khác nhau. Biểu cảm được gán nhãn thành bốn loại cơ bản: vui, buồn, sợ hãi và trung tính. Mặc dù quy mô còn hạn chế, tập dữ liệu này cung cấp những thông tin thực tiễn quan trọng phản ánh hành vi và cảm xúc tự nhiên của trẻ em.
+
+Giai đoạn thứ hai mở rộng bộ dữ liệu với bốn nhãn bổ sung gồm: angry, disgust, surprise và unknown, được thu thập từ các đối tượng thuộc nhóm thiếu niên đến người trưởng thành. Dữ liệu được khai thác từ nhiều nguồn khác nhau, bao gồm các nền tảng trực tuyến như TikTok, YouTube và Netflix. Sự đa dạng về góc quay, điều kiện ánh sáng, độ phân giải và kiểu biểu cảm góp phần nâng cao khả năng tổng quát hóa của mô hình, đồng thời đặt ra yêu cầu cao hơn trong khâu tiền xử lý nhằm loại bỏ các khung hình mờ, che khuất hoặc không phù hợp. Kết quả là một bộ dữ liệu toàn diện, bao phủ tám loại cảm xúc, phù hợp cho huấn luyện và đánh giá các hệ thống nhận dạng cảm xúc theo thời gian thực.
+
+Toàn bộ dữ liệu được lưu trữ ở định dạng RGB và được kiểm tra, gán nhãn thủ công nhằm đảm bảo độ chính xác. Quy trình gán nhãn được xây dựng dựa trên nền tảng lý thuyết cảm xúc cơ bản của Ekman \cite{Ekman1992AnAF}, đồng thời tuân theo cấu trúc phân loại chuẩn của các bộ dữ liệu công khai uy tín như FER-2013, RAF-DB và AffectNet. Cụ thể, hệ thống nhãn bao gồm 7 trạng thái cảm xúc tiêu chuẩn: giận dữ, ghê tởm, sợ hãi, hạnh phúc, buồn bã, ngạc nhiên và trung tính. Bên cạnh đó, một lớp nhãn bổ sung \emph{Unknown} được tích hợp nhằm thu nhận các biểu cảm phức tạp hoặc không thuộc các định nghĩa cảm xúc cơ bản. Việc thiết lập lớp \emph{Unknown} giúp giảm nhiễu trong quá trình huấn luyện, bảo toàn độ tinh khiết của các phân lớp chính và hỗ trợ mô hình học các đặc trưng biểu cảm rõ ràng hơn. Bộ dữ liệu thể hiện mức độ đa dạng cao về bối cảnh, độ tuổi, biểu cảm và điều kiện ánh sáng, tạo nền tảng vững chắc cho việc phát triển các mô hình nhận dạng cảm xúc khuôn mặt (Facial Expression Recognition – FER). Trong tương lai, bộ dữ liệu dự kiến được công bố cho cộng đồng nghiên cứu theo hình thức cung cấp có kiểm soát; các nhà nghiên cứu có nhu cầu sử dụng cần gửi yêu cầu qua email và cam kết tuân thủ các chính sách sử dụng dữ liệu nhằm đảm bảo an toàn và bảo mật danh tính của các đối tượng tham gia.
+\subsection{Tiền xử lý dữ liệu}
+Trong giai đoạn tiền xử lý, tất cả các ảnh đầu vào được chuẩn hóa nhằm đảm bảo tính nhất quán và ổn định cho quá trình huấn luyện mô hình. Trước hết, khuôn mặt trong mỗi ảnh được phát hiện và cắt (crop) bằng mô hình YOLOv11, giúp loại bỏ các vùng nền không liên quan và chỉ giữ lại khu vực chứa các đặc trưng biểu cảm. Các ảnh khuôn mặt sau đó được thay đổi kích thước và thêm padding để đạt kích thước chuẩn $224 \times 224$ pixel, đồng thời duy trì tỷ lệ khung hình nhằm hạn chế hiện tượng méo hình.
+
+Tiếp theo, phương pháp Contrast Limited Adaptive Histogram Equalization (CLAHE) được áp dụng để tăng cường độ tương phản cục bộ, làm nổi bật các chi tiết quan trọng trên khuôn mặt, đặc biệt tại các vùng biểu hiện cảm xúc. Sau bước tăng cường ảnh, toàn bộ giá trị điểm ảnh được chuẩn hóa về khoảng $[0,1]$ thông qua phép chia cho 255, góp phần cải thiện độ ổn định và tốc độ hội tụ của mô hình trong quá trình huấn luyện.
+
+Cuối cùng, để giảm thiểu hiện tượng quá khớp và nâng cao khả năng tổng quát hóa của mô hình, chiến lược tăng cường dữ liệu tức thời (on-the-fly data augmentation) được áp dụng trong quá trình huấn luyện. Thay vì mở rộng tập dữ liệu theo cách tĩnh, các mẫu huấn luyện được biến đổi một cách động theo thời gian thực trước khi đưa vào mô hình, giúp gia tăng hiệu quả đa dạng dữ liệu trong khi vẫn giữ nguyên kích thước vật lý của tập huấn luyện. Các phép biến đổi được sử dụng bao gồm: (i) biến đổi hình học với xoay ngẫu nhiên trong phạm vi $\pm20^\circ$, lật ngang, dịch chuyển chiều rộng và chiều cao tối đa 10\%, độ méo (shear) 10\% và phóng to/thu nhỏ ngẫu nhiên trong phạm vi $\pm20\%$; (ii) biến đổi quang học thông qua điều chỉnh độ sáng ngẫu nhiên với hệ số từ 0.8 đến 1.2 nhằm mô phỏng các điều kiện chiếu sáng khác nhau. Đối với các vùng pixel mới phát sinh sau biến đổi, chiến lược điền đầy phản chiếu (reflect) được sử dụng để duy trì tính liên tục của biên ảnh. Việc cấu hình chi tiết các tham số tăng cường dữ liệu nhằm đảm bảo tính tái lập và khả năng so sánh kết quả thực nghiệm.
+\subsection{Kiến trúc MobileViT cải tiến đề xuất}
+Trong nghiên cứu này, chúng tôi đề xuất một kiến trúc mạng nơ-ron lai ghép tùy chỉnh (Custom Lightweight Emotion Net) dựa trên ý tưởng thiết kế của MobileViT \cite{mehta2022mobilevit}, nhằm tối ưu hóa sự cân bằng 
+giữa tốc độ xử lý và độ chính xác nhận diện. Thay vì sử dụng phương pháp Transfer Learning truyền thống trên các mô hình quá khổ, chúng tôi xây dựng một kiến trúc chuyên biệt cho đầu 
+vào kích thước 128x128, bao gồm ba thành phần cải tiến chính: Backbone, Neck và Head được mô tả trong Hình~\ref{fig:Hybrid_Architecture}.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Custom_Hybrid_Architecture.jpg}
+    \caption{Sơ đồ kiến trúc mô hình đề xuất}
+    \label{fig:Hybrid_Architecture}
+\end{figure}
+
+\subsubsection{Backbone Network}
+Phần cốt lõi của mô hình áp dụng chiến lược trích xuất đặc trưng phân cấp, kết hợp giữa Convolutional Neural Networks và Transformers. Ở giai đoạn đầu (Stages 1-3) chúng tôi sử dụng các 
+khối Inverted Residual Blocks. Tương tự như các tầng khởi tạo của MobileNetV2, các khối này có nhiệm vụ trích xuất các đặc trưng mức thấp  như cạnh, góc và kết cấu da. Việc sử dụng Depthwise 
+Separable Convolution tại đây giúp giảm thiểu đáng kể khối lượng tính toán, giữ lại các đặc trưng không gian quan trọng mà không làm tăng số lượng tham số đào tạo. Tiếp theo ở giai đoạn sau 
+(Stages 4-5) để khắc phục hạn chế về vùng tiếp nhận cục bộ của CNN, chúng tôi tích hợp các khối Hybrid Transformer. Các bản đồ đặc trưng sau khi được nén lại cần được xử lý để tìm ra mối quan 
+hệ toàn cục. Cơ chế Multi-Head Self-Attention cho phép mô hình nắm bắt sự phụ thuộc xa giữa các vùng khác nhau trên khuôn mặt, giúp phân biệt các biểu cảm phức tạp một cách hiệu quả hơn.
+
+\subsubsection{Neck Network}
+Khác với các kiến trúc cổ điển sử dụng lớp Flatten làm tăng đột biến số lượng tham số, chúng tôi áp dụng lớp Global Average Pooling \cite{al2020amended}. Lớp này nén toàn bộ thông tin không gian từ đầu ra của 
+Backbone kích thước 4x4x80 thành một vector đặc trưng duy nhất. Kỹ thuật này giúp mô hình bất biến với các dịch chuyển nhỏ của đối tượng trong ảnh và giảm thiểu nguy cơ quá khớp do giảm số 
+lượng trọng số kết nối đến lớp cuối cùng.
+
+\subsubsection{Head Network}
+Liên quan đến lớp phân loại cuối cùng, chúng tôi thiết kế một cấu trúc tối giản để tập trung vào hiệu suất. Sau lớp GAP, một lớp Dropout với tỷ lệ 0.4 được sử dụng như một chiến lược điều chuẩn. 
+Trong quá trình huấn luyện, lớp này ngẫu nhiên vô hiệu hóa một phần các nơ-ron, buộc mạng phải học các đặc trưng mạnh mẽ và phân tán hơn, ngăn chặn việc ghi nhớ dữ liệu máy móc.
+Lớp Output là một lớp Dense kết nối đầy đủ với số lượng đơn vị bằng với số lượng lớp cảm xúc cần phân loại. Chúng tôi sử dụng hàm kích hoạt Softmax để tính toán  từ đó thu được phân phối xác suất 
+dự đoán cho từng lớp cảm xúc cụ thể. Mô hình đề xuất này được huấn luyện kết hợp với hàm Categorical Focal Loss, giúp tập trung gradient vào các mẫu khó phân loại, cải thiện đáng kể độ chính xác 
+tổng thể so với các phương pháp tiêu chuẩn.
+
+\subsection{Hàm mất mát tối ưu}
+Bài toán nhận diện cảm xúc thường đối mặt với thách thức về mất cân bằng dữ liệu và sự tồn tại của các mẫu khó phân biệt (hard samples). Thay vì sử dụng Cross-Entropy Loss tiêu chuẩn, chúng tôi 
+tối ưu hóa mô hình bằng hàm Categorical Focal Loss:
+\begin{equation*}
+FL(p_t) = -\alpha (1 - p_t)^{\gamma} \log(p_t)
+\end{equation*}
+Trong đó: 
+\begin{itemize}
+    \item $p_t$: là xác suất dự đoán của mô hình cho nhãn đúng.
+    \item $\gamma$: (\textit{focusing parameter}) được thiết lập là 2.0, giúp giảm trọng số của các mẫu dễ (\textit{easy negatives}) và tập trung quá trình huấn luyện vào các mẫu khó.
+    \item $\alpha$: (\textit{weighting factor}) được thiết lập là 0.25 để cân bằng tầm quan trọng giữa các lớp.
+\end{itemize}
+
+\subsection{Thiết lập huấn luyện mô hình}
+Mô hình được huấn luyện trong 100 epoch nhằm đảm bảo quá trình hội tụ ổn định. Thuật toán tối ưu Adam được sử dụng với tốc độ học ban đầu là $5 \times 10^{-4}$, giúp cân bằng giữa tốc độ hội tụ và độ ổn định trong quá trình huấn luyện. Kích thước lô (batch size) được thiết lập là 32, phù hợp với dung lượng bộ nhớ và giúp cải thiện khả năng tổng quát hóa của mô hình. Các tham số huấn luyện được giữ cố định cho tất cả các mô hình nhằm đảm bảo tính công bằng trong so sánh.
+
+\section{Kết quả và thảo luận}
+\subsection{Bộ dữ liệu thu thập và tiền xử lý}
+Bộ dữ liệu thu thập trong nghiên cứu này bao gồm tổng cộng 8 nhãn cảm xúc: disgust, angry, surprise, happy, sad, fear, neutral và unknown. Sau quá trình thu thập, mỗi 
+nhãn cảm xúc ngoại trừ neutral đều chứa từ 1.800 đến 2.000 ảnh, đảm bảo số lượng đủ lớn để phục vụ việc huấn luyện và đánh giá các mô hình nhận dạng cảm xúc. 
+Nhãn neutral chiếm ưu thế với khoảng 9.000 ảnh, phản ánh thực tế rằng biểu cảm trung tính xuất hiện phổ biến hơn trong các tình huống sinh hoạt hàng ngày. 
+Bộ dữ liệu này bao gồm các hình ảnh với nhiều biểu cảm, góc chụp, và bối cảnh khác nhau, giúp mô hình có thể học được các đặc trưng cảm xúc một cách phong phú. Sau quá trình thu thập, trích xuất và lọc thủ công, chúng tôi xây dựng được một tập dữ liệu gồm 22.504 ảnh khuôn mặt được gán nhãn thuộc 8 nhóm cảm xúc: angry, 
+disgust, fear, happy, neutral, sad, surprise và unknown. Tập dữ liệu được chia theo tỷ lệ 75\%–15\%–10\% cho các tập train, validation và test, tương ứng với 16.876, 3.372 và 2.256 mẫu như trong Bảng~\ref{tab:emotion_dataset}.
+
+Trong đó, lớp neutral chiếm tỷ lệ lớn nhất với 9.216 mẫu (6.912 train, 1.382 val, 922 test), phản ánh tính phổ biến của trạng thái trung tính trong môi trường tự nhiên. Các lớp còn lại 
+được phân bố ở mức cân bằng tương đối, dao động từ khoảng 1.500 đến 2.000 mẫu mỗi lớp. Sự đa dạng về cảm xúc và số lượng mẫu tương đối đồng đều giúp tăng tính ổn định cho quá trình huấn 
+luyện và đánh giá mô hình.
+\begin{table}[h]
+\centering
+
+% Tăng khoảng cách dòng và cột
+\renewcommand{\arraystretch}{1} % tăng độ cao ô
+\setlength{\tabcolsep}{14pt}      % tăng khoảng cách cột
+
+\caption{Thống kê số lượng mẫu cho từng cảm xúc trong các tập Train, Validation và Test}
+\label{tab:emotion_dataset}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Cảm xúc} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Tổng} \\
+\midrule
+angry     & 1549 & 309 & 208 & 2066 \\
+disgust   & 1125 & 225 & 150 & 1500 \\
+fear      & 1455 & 291 & 194 & 1940 \\
+happy     & 1615 & 323 & 216 & 2154 \\
+\textbf{neutral}   & \textbf{6912} & \textbf{1382} & \textbf{922} & \textbf{9216} \\
+sad       & 1509 & 301 & 203 & 2013 \\
+surprise  & 1523 & 304 & 204 & 2031 \\
+unknown   & 1188 & 237 & 159 & 1584 \\
+\midrule
+\textbf{Tổng} & \textbf{16876} & \textbf{3372} & \textbf{2256} & \textbf{22504} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sau khi áp dụng quy trình tiền xử lý, ảnh khuôn mặt được chuẩn hóa về 224×224 px bằng resize kèm padding, tăng cường tương phản với CLAHE để làm nổi bật mắt, miệng và nếp nhăn, rồi chuẩn hóa điểm ảnh về [0,1] giúp mô hình học sâu hội tụ ổn định.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Clahe_comparison.png}
+    \caption{Một số sample sau khi tiền xử lý}
+    \label{fig:myfigure3}
+\end{figure}
+Kết quả từ Hình~\ref{fig:myfigure3} cho thấy quy trình tiền xử lý không chỉ cải thiện chất lượng hình ảnh đầu vào mà còn tạo ra sự nhất quán giữa các mẫu dữ liệu, qua đó góp phần nâng cao hiệu suất của các mô hình phân loại cảm xúc trong giai đoạn huấn luyện và đánh giá.
+
+\subsection{Kết quả huấn luyện mô hình đề xuất}
+Trong phần này, chúng tôi trình bày kết quả huấn luyện và đánh giá hiệu suất của mô hình kiến trúc lai đề xuất (Custom Lightweight Emotion Net) cho bài toán nhận dạng cảm xúc thời gian thực. 
+Hiệu năng của mô hình đề xuất được so sánh với hai mô hình tham chiếu phổ biến, bao gồm YOLOv11 và EfficientNet-B0, nhằm đánh giá toàn diện về độ chính xác.
+\begin{table}[h]
+\caption{So sánh hiệu suất giữa mô hình đề xuất và các mô hình tham chiếu}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\hline
+\textbf{Mô hình} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-score (\%)} & \textbf{Accuracy (\%)} \\
+\hline
+EfficientNet-B0 & 85.59 & 88.59 & 87.41 & 86.92 \\
+YOLOv11 & 85.01 & 85.56 & 85.27 & 95.58 \\
+\textbf{Custom Lightweight Emotion Net} & \textbf{94.55} & \textbf{94.50} & \textbf{94.52} & \textbf{94.50} \\
+\hline
+\end{tabular}}
+\label{tab:performance_comparison}
+\end{table}
+
+Bảng~\ref{tab:performance_comparison} trình bày kết quả so sánh hiệu suất giữa mô hình kiến trúc lai đề xuất và các mô hình tham chiếu, bao gồm YOLOv11 và EfficientNet-B0. Kết quả thực nghiệm cho thấy mô hình kiến trúc lai đề xuất đạt hiệu quả tốt trong tầm dung lượng nhẹ, cân bằng hợp 
+lý giữa tốc độ xử lý và độ chính xác trên tất cả các chỉ số đánh giá chính. Cụ thể, mô hình đề xuất đạt Precision, Recall và F1-score lần lượt là 94.55\%, 94.50\% và 94.52\%, trong khi EfficientNet-B0 đạt 87.41\% F1-score và YOLOv11 đạt 85.27\% F1-score. Sự cải thiện về F1-score phản 
+ánh khả năng duy trì cân bằng hiệu quả giữa Precision và Recall, điều này đặc biệt quan trọng khi xử lý dữ liệu mất cân bằng. Mặc dù YOLOv11 đạt độ chính xác tổng thể cao, mô hình này có xu hướng không đồng đều giữa các chỉ số đánh giá, dẫn đến hiệu suất nhận dạng khác nhau giữa các lớp. 
+Ngược lại, kiến trúc lai đề xuất thể hiện hiệu năng ổn định trên các thước đo, cho thấy khả năng học biểu diễn đặc trưng cảm xúc hiệu quả với chi phí tính toán hợp lý. Những kết quả này cho thấy mô hình đề xuất là một giải pháp khả thi, cân bằng giữa tốc độ và độ chính xác, phù hợp với 
+các ứng dụng nhận dạng cảm xúc thời gian thực.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{cf.jpg}
+    \caption{Ma trận nhầm lẫn của các mô hình}
+    \label{fig:cf}
+\end{figure}
+
+Bên cạnh độ chính xác, khả năng xử lý thời gian thực là mục tiêu thiết kế trọng tâm của kiến trúc lai đề xuất. Hiệu suất suy luận của mô hình được đánh giá định lượng trên nền tảng phần cứng tầm trung (Intel Core i5-11400H, GPU NVIDIA RTX 3050, 8GB RAM). Kết quả cho thấy mô hình Custom Lightweight Emotion Net đạt tốc độ trung bình 22.33 FPS, với thời gian suy luận 67.13 ms và độ trễ hệ thống tổng thể 89.61 ms, đáp ứng yêu cầu phản hồi thời gian thực dưới 100 ms. Khi kết hợp với hiệu suất phân loại đạt Accuracy 94.50\% và F1-score 94.52\%, các kết quả này khẳng định mô hình đề xuất đạt được sự cân bằng hiệu quả giữa độ chính xác và tốc độ xử lý, đồng thời phù hợp cho triển khai trên các thiết bị biên có tài nguyên tính toán hạn chế.
+
+Nhìn vào Hình~\ref{fig:cf}, ma trận nhầm lẫn của mô hình đề xuất tập trung chủ yếu trên đường chéo chính, phản ánh tỷ lệ dự đoán chính xác cao và ổn định trên hầu hết các lớp cảm xúc. So với EfficientNet-B0 và YOLOv11, mô hình CLEN giảm đáng kể nhầm lẫn, đặc biệt giữa các cảm xúc tương đồng như happy, neutral và sad, đồng thời đạt độ chính xác gần như tuyệt đối với các cảm xúc rõ ràng như angry, disgust và surprise. Lớp neutral, vốn khó nhận diện, cũng được phân loại chính xác hơn, cùng với hiệu suất ổn định trên lớp unknown, cho thấy khả năng tổng quát hóa tốt. Phân tích này khẳng định kiến trúc lai đề xuất vừa nâng cao độ chính xác vừa cải thiện khả năng phân biệt tinh tế giữa các biểu cảm, phù hợp cho ứng dụng nhận diện cảm xúc thời gian thực.
+
+Nhằm đánh giá khả năng tổng quát hóa và tính ổn định của mô hình kiến trúc lai đề xuất, chúng tôi tiến hành so sánh hiệu suất của mô hình trên ba bộ dữ liệu nhận dạng cảm xúc được công bố rộng rãi, bao gồm FER-2013 \cite{goodfellow2013challenges}, RAF-DB \cite{li2017reliable}, \cite{shan2018reliable} và AffectNet \cite{mollahosseini2017affectnet}. 
+
+\begin{table}[h]
+\caption{So sánh độ chính xác (\emph{Accuracy}) của các phương pháp trên các bộ dữ liệu FER-2013, RAF-DB và AffectNet}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l c | l c | l c}
+\hline
+\multicolumn{2}{c|}{\textbf{FER-2013}} &
+\multicolumn{2}{c|}{\textbf{RAF-DB}} &
+\multicolumn{2}{c}{\textbf{AffectNet}} \\
+\hline
+\textbf{Method} & \textbf{Acc.} &
+\textbf{Method} & \textbf{Acc.} &
+\textbf{Method} & \textbf{Acc.} \\
+\hline
+DenseNet121 \cite{yen2022discussions}     & 0.59 & Inception-V3 \cite{yen2022discussions}    & 0.58 & VGG-16 \cite{li2018patch}                 & 0.51 \\
+ResNet-50 \cite{yen2022discussions}       & 0.60 & AlexNet \cite{shan2018reliable}           & 0.68 & Deep CNN \cite{ngo2019facial}             & 0.52 \\
+TouchyFeely \cite{amin2017touchy}         & 0.61 & Inception-V3 \cite{ma2021facial}          & 0.79 & CLCM \cite{gursesli2024facial}            & 0.54 \\
+Custom CNN \cite{mozaffari2023facial}     & 0.62 & ResNet-50 \cite{xie2021resnet}            & 0.80 & EfficientNet-B0 \cite{yen2022discussions} & 0.55 \\
+Tiny XCEPTION \cite{raksarikorn2018facial}& 0.63 & \textbf{CLEN (đề xuất)}           & \textbf{0.81} & ResNet-50 \cite{yen2022discussions}       & 0.55 \\
+EfficientNet-B0 \cite{yen2022discussions} & 0.63 & BaseDCNN \cite{shan2018reliable}          & 0.82 & DenseNet121 \cite{yen2022discussions}     & 0.58 \\
+CLCM \cite{gursesli2024facial}            & 0.63 & EfficientNet-B0\cite{qutub2023deep}       & 0.84 & Inception-V3 \cite{yen2022discussions}       & 0.58 \\
+Inception-V3 \cite{yen2022discussions}    & 0.65 & Custom CNN \cite{gomez2023facial}         & 0.84 & Custom CNN \cite{gomez2023facial}         & 0.61 \\
+\textbf{CLEN (đề xuất)}            & \textbf{0.67}& CLCM \cite{gursesli2024facial}            & 0.84 & \textbf{CLEN (đề xuất)}                    & \textbf{0.70} \\         
+\hline
+\end{tabular}}
+\label{tab:dataset_comparison}
+\end{table}
+
+
+Bảng~\ref{tab:dataset_comparison} so sánh độ chính xác (Accuracy) của các phương pháp trên ba bộ dữ liệu phổ biến: FER-2013, RAF-DB và AffectNet. Mô hình CLEN đạt hiệu quả nổi bật trong tầm dung lượng nhẹ trên cả ba bộ dữ liệu. Cụ thể, trên FER-2013, CLEN đạt 0.67, vượt ResNet-50, Vision Transformer và EfficientNet-B0, thể hiện khả năng trích xuất đặc trưng hiệu quả trên dữ liệu độ phân giải thấp và nhiễu cao. Trên RAF-DB, mô hình đạt 0.81, vượt ResNet-50 và Inception-V3, phản ánh khả năng học biểu diễn ổn định trên dữ liệu nhãn đáng tin cậy và đa dạng. Trên AffectNet, với dữ liệu đa dạng và mất cân bằng, CLEN đạt 0.70, cho thấy khả năng kết hợp hiệu quả đặc trưng cục bộ và toàn cục, thích ứng tốt với tập dữ liệu lớn và phức tạp.
+
+\subsection{Thảo luận}
+Các kết quả thực nghiệm cho thấy mô hình kiến trúc lai CLEN đạt hiệu quả ổn định và cân bằng giữa các lớp cảm xúc. Trên bộ dữ liệu tự thu thập, CLEN vượt EfficientNet-B0 và YOLOv11 về Precision, Recall, F1-score và Accuracy, đồng thời giảm nhầm lẫn giữa các cảm xúc tương đồng như happy, neutral và sad, trong khi duy trì độ chính xác cao với các cảm xúc rõ ràng. Trên các bộ dữ liệu công bố FER-2013, RAF-DB và AffectNet, CLEN tiếp tục thể hiện khả năng tổng quát hóa tốt và thích ứng với dữ liệu đa dạng, đạt độ chính xác cao hơn nhiều phương pháp học sâu trước đó. Việc sử dụng hàm Categorical Focal Loss giúp mô hình tập trung vào các mẫu khó, nâng cao khả năng phân biệt các lớp có ranh giới mờ. Tổng hợp các kết quả định lượng và ma trận nhầm lẫn cho thấy CLEN cân bằng hiệu quả giữa tốc độ và độ chính xác, đồng thời phù hợp cho các ứng dụng nhận diện cảm xúc thời gian thực.
+
+\section{Kết luận}
+Trong bài nghiên cứu này, chúng tôi đề xuất một kiến trúc mạng nơ ron lai (Custom Lightweight Emotion Net – CLEN) cho bài toán nhận diện cảm xúc 
+khuôn mặt theo thời gian thực. Mô hình được thiết kế nhằm kết hợp hiệu quả khả năng trích xuất đặc trưng cục bộ của mạng tích chập với khả năng học
+ngữ cảnh toàn cục, từ đó cải thiện khả năng phân biệt các cảm xúc có ranh giới mờ. Kết quả thực nghiệm cho thấy mô hình CLEN đạt hiệu suất cao và ổn định 
+trên bộ dữ liệu tự thu thập, đồng thời thể hiện khả năng tổng quát hóa tốt khi đánh giá trên các bộ dữ liệu chuẩn phổ biến như FER-2013, RAF-DB và AffectNet. 
+Phân tích chi tiết cho thấy mô hình giảm đáng kể hiện tượng nhầm lẫn giữa các cảm xúc có biểu hiện tương đồng, qua đó nâng cao độ tin cậy trong suy luận một 
+yếu tố quan trọng đối với các hệ thống thời gian thực. Những kết quả đạt được khẳng định tiềm năng ứng dụng thực tế của kiến trúc CLEN trong các lĩnh vực như trong giáo dục giảng dạy
+mô hình CLEN có thể được triển khai trực tiếp trong các hệ thống theo dõi cảm xúc học sinh trong lớp học thông qua camera lớp học, hỗ trợ giáo viên và nhà trường 
+phát hiện sớm các trạng thái như căng thẳng, chán nản hoặc mất tập trung để kịp thời điều chỉnh phương pháp giảng dạy. Trong lĩnh vực chăm sóc y tế, mô hình có 
+thể hỗ trợ theo dõi trạng thái cảm xúc của bệnh nhân trong quá trình điều trị hoặc phục hồi chức năng, đặc biệt trong các bối cảnh chăm sóc sức khỏe tinh thần và 
+giám sát từ xa. Ngoài ra, CLEN cũng phù hợp để tích hợp vào các hệ thống tương tác giữa người và máy, chẳng hạn như trợ lý ảo, kiosk thông minh hoặc robot dịch vụ, 
+giúp hệ thống điều chỉnh phản hồi và hành vi theo trạng thái cảm xúc của người dùng trong thời gian thực. Trong tương lai, mô hình CLEN sẽ được tối ưu hóa để triển 
+khai trên các thiết bị biên thông qua nén mô hình và lượng tử hóa, giảm độ trễ suy luận và tiết kiệm tài nguyên phần cứng. Hệ thống có thể mở rộng theo hướng theo 
+dõi diễn biến cảm xúc theo thời gian, phục vụ giám sát liên tục trong môi trường giáo dục hoặc chăm sóc y tế. Việc mở rộng dữ liệu huấn luyện đa dạng về ánh sáng, 
+góc nhìn, độ tuổi và chủng tộc sẽ nâng cao khả năng tổng quát hóa. Bên cạnh đó, các công cụ trực quan hóa và dashboard sẽ hỗ trợ giáo viên, nhân viên y tế hoặc quản 
+trị viên theo dõi và phân tích trạng thái cảm xúc. Cuối cùng, nghiên cứu sẽ hướng tới nhận diện cảm xúc cho nhiều người đồng thời trong cùng một khung cảnh, phù hợp 
+với lớp học hoặc môi trường cộng đồng.
+
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{reference}
+
+\end{document}
